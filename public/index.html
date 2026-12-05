@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f4">
+    <meta name="description" content="Live, community-reported accessibility updates for elevators, ramps, and automatic doors.">
+    <title>AccessPulse — Move with confidence</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <a class="brand" href="/" aria-label="AccessPulse home">
+          <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 32 32"><path d="M16 3 28 9.5v13L16 29 4 22.5v-13L16 3Z"/><path d="M10 17h4l2-5 3 9 2-4h2"/></svg></span>
+          <span>access<span class="brand-light">pulse</span></span>
+        </a>
+        <nav class="topnav" aria-label="Main navigation">
+          <a class="nav-link active" href="#status">Live status</a>
+          <a class="nav-link" href="#how-it-works">How it works</a>
+        </nav>
+        <div class="top-actions">
+          <span class="live-pill"><span class="live-dot"></span><span id="connection-label">Connecting</span></span>
+          <button class="button button-dark top-report" data-open-report>＋ <span>Report an issue</span></button>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero" id="status">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="eyebrow-line"></span> ACCESSIBILITY, IN THE MOMENT</div>
+            <h1>Move through your<br><span>city with confidence.</span></h1>
+            <p class="hero-description">Real-time access updates from people who are there. Know what’s working before you go.</p>
+            <button class="button button-primary hero-cta" data-open-report>Share an access update <span aria-hidden="true">↗</span></button>
+            <div class="trust-note"><span class="trust-icon">✓</span> Community-powered. Reports expire unless reconfirmed.</div>
+          </div>
+          <div class="hero-art" aria-hidden="true">
+            <div class="art-wash"></div>
+            <svg class="city-art" viewBox="0 0 520 340" fill="none">
+              <path class="street" d="M35 291h452M72 266h398M115 235h317M42 216h102M368 201h106"/>
+              <path class="block" d="M81 103h109v163H81zM201 61h111v205H201zM325 123h104v143H325z"/>
+              <path class="window" d="M99 123h22v24H99zm42 0h22v24h-22zm-42 43h22v24H99zm42 0h22v24h-22zm-42 43h22v24H99zm42 0h22v24h-22zM221 83h25v28h-25zm45 0h25v28h-25zm-45 47h25v28h-25zm45 0h25v28h-25zm-45 47h25v28h-25zm45 0h25v28h-25zm-45 47h25v28h-25zm45 0h25v28h-25zM344 144h23v25h-23zm43 0h23v25h-23zm-43 43h23v25h-23zm43 0h23v25h-23z"/>
+              <path class="tree" d="M53 264v-45m0 16-13-13m13 5 13-13m376 50v-43m0 15-12-12m12 4 12-12"/>
+              <circle class="pulse-halo" cx="354" cy="111" r="31"/><circle class="pulse-pin" cx="354" cy="111" r="9"/>
+              <circle class="pulse-halo second" cx="158" cy="202" r="23"/><circle class="pulse-pin second" cx="158" cy="202" r="7"/>
+              <path class="route" d="M158 202c49-8 43-59 94-56s48 35 102-35"/>
+              <circle class="person" cx="251" cy="244" r="8"/><path class="person" d="M251 254v24m0-14-12 10m12-10 11 8m-11 6-9 13m9-13 12 12m-32-14h14"/>
+            </svg>
+            <div class="map-label label-one"><span class="mini-pulse"></span> Live community signal</div>
+            <div class="map-label label-two"><span class="label-icon">↗</span> Every report has a timestamp</div>
+            <div class="art-caption">A little more certainty,<br>wherever you’re headed.</div>
+          </div>
+        </section>
+
+        <section class="status-section">
+          <div class="section-heading">
+            <div>
+              <div class="eyebrow"><span class="eyebrow-line"></span> RIGHT NOW</div>
+              <h2>Access around you</h2>
+              <p class="section-subtitle">A live feed of recent community reports. No reports means we haven’t heard anything yet.</p>
+            </div>
+            <div class="updated-label"><span class="refresh-icon">↻</span> Updates live</div>
+          </div>
+
+          <div class="stat-grid" aria-label="Current report summary">
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon elevator-icon">↕</span><span class="stat-label">Elevator outages</span></div>
+              <div class="stat-bottom"><span class="stat-number" id="elevator-count">0</span><span class="stat-context">active reports</span></div>
+              <div class="stat-accent accent-orange"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon ramp-icon">↗</span><span class="stat-label">Blocked ramps</span></div>
+              <div class="stat-bottom"><span class="stat-number" id="ramp-count">0</span><span class="stat-context">active reports</span></div>
+              <div class="stat-accent accent-yellow"></div>
+            </article>
+            <article class="stat-card">
+              <div class="stat-top"><span class="stat-icon door-icon">⇥</span><span class="stat-label">Door issues</span></div>
+              <div class="stat-bottom"><span class="stat-number" id="door-count">0</span><span class="stat-context">active reports</span></div>
+              <div class="stat-accent accent-blue"></div>
+            </article>
+            <article class="stat-card stat-card-muted">
+              <div class="stat-top"><span class="stat-icon community-icon">◎</span><span class="stat-label">Community signal</span></div>
+              <div class="stat-bottom"><span class="stat-number" id="report-count">0</span><span class="stat-context">active reports</span></div>
+              <div class="stat-accent accent-green"></div>
+            </article>
+          </div>
+
+          <div class="feed-layout">
+            <section class="feed-panel" aria-labelledby="feed-title">
+              <div class="panel-heading">
+                <div><h3 id="feed-title">Live reports</h3><span class="panel-hint">Most recently confirmed first</span></div>
+                <span class="feed-live"><span class="live-dot"></span> LIVE</span>
+              </div>
+              <div id="report-list" aria-live="polite"></div>
+            </section>
+            <aside class="route-panel">
+              <div class="route-panel-top"><span class="route-icon">⌁</span><span class="route-kicker">NEARBY ACCESS SIGNALS</span></div>
+              <h3>Check community reports for a place.</h3>
+              <form id="area-search-form" class="area-search">
+                <label class="sr-only" for="area-search">Search reports by place name</label>
+                <input id="area-search" maxlength="120" placeholder="Area, station, or landmark">
+                <button type="submit" aria-label="Check reports for this place">Check</button>
+              </form>
+              <div id="area-result" class="area-result" aria-live="polite">Enter a place to see matching reports as they come in.</div>
+              <div class="route-divider"></div>
+              <div class="route-foot"><span class="route-foot-icon">i</span><span>Place-name matches only—not distance, routing, or verified conditions.</span></div>
+              <button class="text-button" data-open-report>Know something? Let others know <span>↗</span></button>
+            </aside>
+          </div>
+        </section>
+
+        <section class="how-section" id="how-it-works">
+          <div><div class="eyebrow"><span class="eyebrow-line"></span> BUILT AROUND REAL PEOPLE</div><h2>Small updates.<br><span>Big difference.</span></h2></div>
+          <div class="steps">
+            <article class="step"><span class="step-number">01</span><h3>Notice a barrier?</h3><p>Share what’s inaccessible and where. No account needed.</p></article>
+            <article class="step"><span class="step-number">02</span><h3>Keep the signal fresh.</h3><p>Reports stay active for two hours. Anyone can reconfirm if it’s still an issue.</p></article>
+            <article class="step"><span class="step-number">03</span><h3>Make an informed choice.</h3><p>See community updates as they happen, and decide what works for your journey.</p></article>
+          </div>
+        </section>
+      </main>
+      <footer><a class="brand footer-brand" href="/"><span class="brand-mark" aria-hidden="true">A</span><span>access<span class="brand-light">pulse</span></span></a><span>Community-reported information. Not a substitute for verified accessibility data.</span><a href="#status">Back to top ↑</a></footer>
+    </div>
+
+    <dialog id="report-dialog" class="report-dialog" aria-labelledby="dialog-title">
+      <form id="report-form">
+        <div class="dialog-heading"><div><div class="eyebrow"><span class="eyebrow-line"></span> HELP SOMEONE PLAN</div><h2 id="dialog-title">Share an access update</h2></div><button class="close-button" type="button" aria-label="Close dialog" data-close-report>×</button></div>
+        <p class="dialog-description">Reports are community-submitted and stay active for two hours unless someone reconfirms them.</p>
+        <label for="issue-type">What’s the issue?</label>
+        <select id="issue-type" name="type" required>
+          <option value="" disabled selected>Select an access issue</option>
+          <option>Elevator outage</option><option>Blocked ramp</option><option>Broken automatic door</option><option>Other access issue</option>
+        </select>
+        <label for="issue-location">Where is it?</label>
+        <input id="issue-location" name="location" maxlength="120" placeholder="Street, station, venue, or landmark" required>
+        <label for="issue-details">Anything else to know <span class="optional">(optional)</span></label>
+        <textarea id="issue-details" name="details" maxlength="500" rows="3" placeholder="Helpful details, like a nearby entrance"></textarea>
+        <p id="form-error" class="form-error" role="alert"></p>
+        <button class="button button-primary submit-button" type="submit">Share report <span>↗</span></button>
+        <p class="privacy-note">Please don’t include personal or sensitive information.</p>
+      </form>
+    </dialog>
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+    <script src="/app.js" defer></script>
+  </body>
+</html>

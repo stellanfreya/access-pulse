@@ -1,0 +1,13 @@
+{
+  "name": "access-pulse",
+  "version": "1.0.0",
+  "private": true,
+  "description": "A live, community-reported accessibility status board",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
